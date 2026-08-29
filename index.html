@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aura Studio | Yoga e Bem-Estar</title>
+  <style>
+    /* --------------------------------------------------
+       2. PALETA DE CORES E IDENTIDADE VISUAL (:root)
+       -------------------------------------------------- */
+    :root {
+      color-scheme: light !important;
+      
+      /* Tons Terrosos e Naturais */
+      --bg-principal: #F9F6F0 !important;      /* Off-white / Areia claro */
+      --bg-secundario: #EFE8DC !important;     /* Bege terroso suave */
+      --accent: #8C5A3C !important;            /* Terracota refinado */
+      --accent-secundario: #D4A373 !important; /* Dourado queimado */
+      --texto-titulo: #2B2623 !important;      /* Marrom café profundo (sem preto puro) */
+      --texto-corpo: #4A443F !important;       /* Marrom acinzentado */
+      --borda-suave: #D9D0C1;
+      --sombra: rgba(43, 38, 35, 0.08);
+    }
+
+    /* Reset Básico e Forçar Cores do Sistema */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    html, body {
+      background-color: var(--bg-principal) !important;
+      color: var(--texto-corpo);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* --------------------------------------------------
+       ESTILOS GERAIS E TIPOGRAFIA
+       -------------------------------------------------- */
+    h1, h2, h3 {
+      color: var(--texto-titulo);
+      line-height: 1.2;
+    }
+
+    h1 { font-size: 2.8rem; }
+    h2 { font-size: 2.2rem; margin-bottom: 1rem; }
+    h3 { font-size: 1.4rem; margin-bottom: 0.5rem; }
+
+    p { margin-bottom: 1rem; }
+
+    section {
+      padding: 80px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* Botão de Destaque */
+    .btn-primary {
+      display: inline-block;
+      background-color: var(--accent);
+      color: #F9F6F0;
+      padding: 14px 28px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 4px 12px var(--sombra);
+    }
+
+    .btn-primary:hover {
+      background-color: #73482F;
+      transform: scale(1.05);
+      box-shadow: 0 6px 16px rgba(140, 90, 60, 0.25);
+    }
+
+    /* Placeholders visuais em gradiente (Sem tags <img> externas) */
+    .img-placeholder {
+      background: linear-gradient(135deg, var(--accent-secundario), var(--accent));
+      border-radius: 12px;
+      width: 100%;
+      height: 100%;
+      min-height: 250px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #F9F6F0;
+      font-size: 1.1rem;
+      font-weight: 500;
+      text-align: center;
+      padding: 20px;
+    }
+
+    /* --------------------------------------------------
+       4. CABEÇALHO & MENU HAMBÚRGUER (HTML/CSS PURO)
+       -------------------------------------------------- */
+    header {
+      background-color: var(--bg-principal);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid var(--borda-suave);
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .logo {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+      letter-spacing: 1px;
+    }
+
+    /* Lógica do Menu Responsivo com Checkbox */
+    .menu-toggle {
+      display: none;
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .hamburger span {
+      width: 25px;
+      height: 3px;
+      background-color: var(--texto-titulo);
+      transition: all 0.3s ease;
+      border-radius: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--texto-corpo);
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    /* --------------------------------------------------
+       SEÇÃO PRINCIPAL (HERO)
+       -------------------------------------------------- */
+    .hero {
+      display: flex;
+      align-items: center;
+      gap: 50px;
+      min-height: 75vh;
+    }
+
+    .hero-content {
+      flex: 1;
+    }
+
+    .hero-title {
+      margin-bottom: 20px;
+    }
+
+    .hero-subtitle {
+      font-size: 1.2rem;
+      margin-bottom: 30px;
+    }
+
+    .hero-media {
+      flex: 1;
+      height: 380px;
+    }
+
+    /* Faixa de Estatísticas Extra no Hero */
+    .stats-bar {
+      display: flex;
+      gap: 30px;
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--borda-suave);
+    }
+
+    .stat-item h4 {
+      font-size: 1.6rem;
+      color: var(--accent);
+    }
+
+    .stat-item p {
+      font-size: 0.9rem;
+      margin-bottom: 0;
+    }
+
+    /* --------------------------------------------------
+       SEÇÃO DE SERVIÇOS (AULAS / PROGRAMAS)
+       -------------------------------------------------- */
+    .services-section {
+      background-color: var(--bg-secundario);
+      border-radius: 24px;
+      margin-top: 20px;
+      margin-bottom: 40px;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 50px auto;
+    }
+
+    .grid-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+
+    .card {
+      background-color: var(--bg-principal);
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 4px 15px var(--sombra);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: var(--accent-secundario);
+      color: var(--texto-titulo);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 12px;
+      margin-bottom: 15px;
+      width: fit-content;
+    }
+
+    /* --------------------------------------------------
+       SEÇÃO DE DESTAQUE EXTRA (DEPOIMENTOS)
+       -------------------------------------------------- */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+    }
+
+    .testimonial-card {
+      border: 1px solid var(--borda-suave);
+      padding: 30px;
+      border-radius: 16px;
+      background-color: var(--bg-principal);
+    }
+
+    .testimonial-quote {
+      font-style: italic;
+      margin-bottom: 20px;
+    }
+
+    .author-name {
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    /* --------------------------------------------------
+       CHAMADA PARA AÇÃO FINAL (CTA)
+       -------------------------------------------------- */
+    .cta-section {
+      text-align: center;
+    }
+
+    .cta-box {
+      background: linear-gradient(135deg, var(--bg-secundario), var(--bg-principal));
+      border: 2px solid var(--accent-secundario);
+      padding: 60px 30px;
+      border-radius: 24px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    /* --------------------------------------------------
+       RODAPÉ (FOOTER)
+       -------------------------------------------------- */
+    footer {
+      background-color: var(--bg-secundario);
+      border-top: 1px solid var(--borda-suave);
+      padding: 60px 20px 20px 20px;
+      margin-top: 60px;
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .footer-col h4 {
+      color: var(--accent);
+      margin-bottom: 15px;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 20px;
+      border-top: 1px solid var(--borda-suave);
+      font-size: 0.9rem;
+    }
+
+    /* --------------------------------------------------
+       5. RESPONSIVIDADE
+       -------------------------------------------------- */
+    @media (max-width: 768px) {
+      .hamburger {
+        display: flex;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: var(--bg-principal);
+        flex-direction: column;
+        padding: 20px;
+        gap: 20px;
+        border-bottom: 1px solid var(--borda-suave);
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.4s ease, padding 0.4s ease;
+      }
+
+      /* Disparo do menu via CSS Puro (+ e ~) */
+      .menu-toggle:checked ~ .nav-links {
+        max-height: 300px;
+      }
+
+      .menu-toggle:checked ~ .hamburger span:nth-child(1) {
+        transform: rotate(45deg) translate(5px, 6px);
+      }
+      .menu-toggle:checked ~ .hamburger span:nth-child(2) {
+        opacity: 0;
+      }
+      .menu-toggle:checked ~ .hamburger span:nth-child(3) {
+        transform: rotate(-45deg) translate(5px, -6px);
+      }
+
+      .hero {
+        flex-direction: column;
+        text-align: center;
+        padding-top: 40px;
+      }
+
+      .stats-bar {
+        justify-content: center;
+      }
+
+      .hero-media {
+        width: 100%;
+        height: 250px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">AURA YOGA</a>
+      
+      <input type="checkbox" id="menu-toggle" class="menu-toggle">
+      <label for="menu-toggle" class="hamburger" aria-label="Abrir menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </label>
+
+      <ul class="nav-links">
+        <li><a href="#inicio">Início</a></li>
+        <li><a href="#praticas">Práticas</a></li>
+        <li><a href="#depoimentos">Depoimentos</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="hero" id="inicio">
+    <div class="hero-content">
+      <h1 class="hero-title">Reconecte-se com sua essência e encontre equilíbrio.</h1>
+      <p class="hero-subtitle">Práticas guiadas de Yoga e Mindfulness projetadas para trazer paz, clareza mental e vitalidade para o seu dia a dia.</p>
+      
+      <a href="#contato" class="btn-primary">Agendar Aula Experimental</a>
+
+      <div class="stats-bar">
+        <div class="stat-item">
+          <h4>+1.200</h4>
+          <p>Alunos Atendidos</p>
+        </div>
+        <div class="stat-item">
+          <h4>100%</h4>
+          <p>Instrutores Certificados</p>
+        </div>
+        <div class="stat-item">
+          <h4>8 Anos</h4>
+          <p>De Experiência</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-media">
+      <div class="img-placeholder">
+        [ Espaço do Studio / Imagem Iluminada de Prática ]
+      </div>
+    </div>
+  </section>
+
+  <section class="services-section" id="praticas">
+    <div class="section-header">
+      <h2>Nossas Modalidades</h2>
+      <p>Escolha a prática que melhor atende ao seu momento atual de vida e aos seus objetivos de bem-estar.</p>
+    </div>
+
+    <div class="grid-container">
+      <div class="card">
+        <div>
+          <span class="badge">Iniciante & Avançado</span>
+          <h3>Hatha Yoga Clássico</h3>
+          <p>Foco na permanência das posturas, alinhamento corporal e controle da respiração. Ideal para fortalecer o corpo e acalmar a mente.</p>
+        </div>
+        <a href="#contato" class="btn-primary" style="text-align: center; margin-top: 20px;">Saiba Mais</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="badge">Dinâmico</span>
+          <h3>Vinyasa Flow</h3>
+          <p>Sequências de movimentos fluidos e sincronizados com a respiração. Excelente para desenvolver resistência, flexibilidade e foco.</p>
+        </div>
+        <a href="#contato" class="btn-primary" style="text-align: center; margin-top: 20px;">Saiba Mais</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="badge">Relaxamento</span>
+          <h3>Yin Yoga & Meditação</h3>
+          <p>Posturas suaves mantidas por mais tempo para atuar nos tecidos profundos e articulações, promovendo um profundo relaxamento.</p>
+        </div>
+        <a href="#contato" class="btn-primary" style="text-align: center; margin-top: 20px;">Saiba Mais</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="depoimentos">
+    <div class="section-header">
+      <h2>O Que Dizem Nossos Alunos</h2>
+      <p>Histórias reais de quem transformou sua rotina através da nossa comunidade.</p>
+    </div>
+
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <p class="testimonial-quote">"O Aura Studio mudou minha relação com o estresse do trabalho. As aulas são um refúgio semanal indispensável para mim."</p>
+        <p class="author-name">— Camila Rocha</p>
+      </div>
+      <div class="testimonial-card">
+        <p class="testimonial-quote">"Ambiente acolhedor e professores extremamente atenciosos. Comecei como iniciante total e hoje não fico sem praticar."</p>
+        <p class="author-name">— Ricardo Silveira</p>
+      </div>
+      <div class="testimonial-card">
+        <p class="testimonial-quote">"A combinação de Vinyasa com momentos de meditação trouxe uma clareza mental que eu não encontrava em nenhuma outra atividade."</p>
+        <p class="author-name">— Juliana Mendes</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section" id="contato">
+    <div class="cta-box">
+      <h2>Pronto para iniciar sua jornada de bem-estar?</h2>
+      <p>Venha conhecer nosso espaço e fazer uma aula experimental gratuita. Nossos instrutores estão prontos para te receber.</p>
+      <br>
+      <a href="#" class="btn-primary">Garantir Minha Aula Gratuita</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-col">
+        <h4>Aura Studio</h4>
+        <p>Promovendo saúde integral, equilíbrio e presença consciente desde 2018.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Contato</h4>
+        <p>Email: contato@aurayoga.com.br</p>
+        <p>Telefone: (11) 98765-4321</p>
+      </div>
+      <div class="footer-col">
+        <h4>Localização</h4>
+        <p>Rua das Alamedas, 450</p>
+        <p>Bairro Jardim — São Paulo, SP</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Aura Yoga & Bem-Estar. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
